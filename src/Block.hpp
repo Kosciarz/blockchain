@@ -12,6 +12,8 @@ public:
     std::string Hash() const;
     std::string PrevHash() const;
 
+    void SetPrevHash(std::string prevHash);
+
     void MineBlock(std::uint32_t difficulty);
 
 private:
