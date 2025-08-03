@@ -37,3 +37,13 @@ bool Blockchain::IsValid() const
 
     return true;
 }
+
+nlohmann::json Blockchain::ToJSON() const
+{
+    using json = nlohmann::json;
+    json blockchain = json::array();
+
+    for (const auto& block : m_Chain)
+        blockchain.push_back(block);
+    return blockchain;
+}

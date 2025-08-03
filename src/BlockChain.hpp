@@ -5,6 +5,8 @@
 
 #include "Block.hpp"
 
+#include <nlohmann/json.hpp>
+
 class Blockchain
 {
 public:
@@ -13,6 +15,8 @@ public:
     void AddBlock(Block newBlock);
 
     bool IsValid() const;
+
+    nlohmann::json ToJSON() const;
 
 private:
     std::uint32_t m_Difficulty;

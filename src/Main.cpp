@@ -16,4 +16,5 @@ int main()
     }
 
     std::println("\nBlockchain is valid: {}", blockchain.IsValid());
+    std::println("\n{}", blockchain.ToJSON().dump(4));
 }

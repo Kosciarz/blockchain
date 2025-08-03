@@ -14,5 +14,11 @@ set(HEADERS
 
 source_group("src" FILES ${SOURCES} ${HEADERS})
 
-add_executable(${PROJECT_NAME} "Main.cpp" ${SOURCES} ${HEADERS})
-target_link_libraries(${PROJECT_NAME} PRIVATE sha256)
+add_executable(${PROJECT_NAME} Main.cpp ${SOURCES} ${HEADERS})
+target_link_libraries(${PROJECT_NAME} PRIVATE sha256 nlohmann_json::nlohmann_json)
+
+if (MSVC)
+	target_compile_options(${PROJECT_NAME} PRIVATE /WX /W4)
+else ()
+	target_compile_options(${PROJECT_NAME} PRIVATE -Werror -Wall -pedantic)
+endif ()
