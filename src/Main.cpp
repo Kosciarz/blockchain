@@ -3,15 +3,17 @@
 
 #include "BlockChain.hpp"
 
+static constexpr auto s_Difficulty = 4;
+
 int main()
 {
-    BlockChain blockChain{4};
+    Blockchain blockchain{s_Difficulty};
 
-    std::uint32_t i = 1;
-    while (true)
+    for (std::uint32_t i = 1; i <= 3; ++i)
     {
         std::println("Mining block {}...", i);
-        blockChain.AddBlock(Block{i, std::format("Block {} data", i)});
-        i++;
+        blockchain.AddBlock(Block{std::format("Block {} data", i)});
     }
+
+    std::println("\nBlockchain is valid: {}", blockchain.IsValid());
 }
